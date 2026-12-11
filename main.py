@@ -32,6 +32,8 @@ def main():
         print(text)
         raise
     _os.chmod(path, 0o644)
+    with open(path, encoding="utf-8") as check:
+        assert check.read() == text
     print(text)
     assert text == text.strip()
 

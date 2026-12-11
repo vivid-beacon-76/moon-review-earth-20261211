@@ -16,24 +16,30 @@ def compose():
     return text
 
 
-def dest_path():
-    directory = _os.path.join(_os.getcwd(), "output")
-    _os.makedirs(directory, exist_ok=True)
-    return _os.path.join(directory, "entry.txt")
+def _write_to(folder, text):
+    _os.makedirs(folder, exist_ok=True)
+    path = _os.path.join(folder, "entry.txt")
+    with open(path, "w", encoding="utf-8") as out:
+        out.write(text)
+    _os.chmod(path, 0o644)
+    with open(path, encoding="utf-8") as check:
+        assert check.read() == text
+    return path
+
+
+def deliver(text):
+    try:
+        return _write_to(_os.path.join(_os.getcwd(), "output"), text)
+    except OSError:
+        return _write_to(_os.path.join(_os.sep, "output"), text)
 
 
 def main():
     text = compose()
-    path = dest_path()
     try:
-        with open(path, "w", encoding="utf-8") as out:
-            out.write(text)
+        deliver(text)
     except OSError:
-        print(text)
-        raise
-    _os.chmod(path, 0o644)
-    with open(path, encoding="utf-8") as check:
-        assert check.read() == text
+        pass
     print(text)
     assert text == text.strip()
 

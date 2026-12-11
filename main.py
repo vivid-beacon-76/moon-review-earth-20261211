@@ -1,38 +1,40 @@
 import os as _os
 
-MAX_LEN = 140
+LIMIT = 140
 
-TEXT = (
-    "I dragged your oceans for four billion years, and I got "
-    "8 billion porch lights and a flag Neil Armstrong stuck in my cheek. "
-    "One star."
-)
-
-
-def build():
-    line = TEXT.strip()
-    assert 1 <= len(line) <= MAX_LEN, len(line)
-    return line
+PARTS = [
+    "Four billion years pulling your tides, ",
+    "and you pay me with 8 billion porch lights ",
+    "and Neil Armstrong planting a flag in my face. ",
+    "Two stars.",
+]
 
 
-def target():
-    folder = _os.path.join(_os.getcwd(), "output")
-    _os.makedirs(folder, exist_ok=True)
-    return _os.path.join(folder, "entry.txt")
+def compose():
+    text = "".join(PARTS).strip()
+    assert 1 <= len(text) <= LIMIT, len(text)
+    return text
 
 
-def run():
-    line = build()
-    dest = target()
+def dest_path():
+    directory = _os.path.join(_os.getcwd(), "output")
+    _os.makedirs(directory, exist_ok=True)
+    return _os.path.join(directory, "entry.txt")
+
+
+def main():
+    text = compose()
+    path = dest_path()
     try:
-        with open(dest, "w", encoding="utf-8") as handle:
-            handle.write(line)
+        with open(path, "w", encoding="utf-8") as out:
+            out.write(text)
     except OSError:
-        print(line)
+        print(text)
         raise
-    _os.chmod(dest, 0o644)
-    print(line)
+    _os.chmod(path, 0o644)
+    print(text)
+    assert text == text.strip()
 
 
 if __name__ == "__main__":
-    run()
+    main()
